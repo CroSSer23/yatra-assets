@@ -15,7 +15,7 @@ function card(cls){return '<div class="ygc '+cls+'"><img src="'+C.wm+'" alt=""><
 var f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Gotu&family=Mulish:wght@300;400;600&display=swap';document.head.appendChild(f);
 var st=document.createElement('style');st.id='ygr-css';st.textContent=
 '.ygc,.ygc *,#ygr-a *,#ygr-b *,#ygr-c *,.ygr-d *{box-sizing:border-box}'
-+'.ygc{position:relative;aspect-ratio:1.586;border-radius:5px;background:'+K.paper+';box-shadow:0 18px 34px rgba(0,0,0,.26),0 3px 8px rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}'
++'.ygc{position:relative;aspect-ratio:1.586;border-radius:5px;background:'+K.paper+';box-shadow:0 8px 20px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}'
 +'.ygc img{position:relative;width:56%!important;height:auto!important;object-fit:contain}.ygc small{position:relative;font:600 .55em/1 '+B+';letter-spacing:.3em;margin-top:.7em;color:'+K.soft+'}'
 +'.ygc.tx{background:url('+G+'shadow.webp) center/cover}'
 +'.ygc.st:before{content:"";position:absolute;inset:-12% 62% -12% -6%;background:url('+G+'stroke.webp) center/contain no-repeat;opacity:.9}'
@@ -45,7 +45,7 @@ var st=document.createElement('style');st.id='ygr-css';st.textContent=
 +'#ygr-c .l{font:600 10.5px/1 '+B+';letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid '+K.ink+';padding-bottom:3px}'
 /* D homepage section */
 +'.ygr-d{max-width:80rem;margin:0 auto;padding:60px 20px}'
-+'.ygr-d .in{background:'+K.paper+';border-radius:4px;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:440px;overflow:hidden;color:'+K.ink+'}'
++'.ygr-d .in{background:color-mix(in srgb,'+K.paper+' 40%,#fff);border-radius:4px;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:440px;overflow:hidden;color:'+K.ink+'}'
 +'.ygr-d .cards{position:relative;height:100%;min-height:440px}.ygr-d .ygc{position:absolute;width:290px;font-size:14px}'
 +'.ygr-d .c1{left:12%;top:16%;rotate:-10deg}.ygr-d .c2{left:22%;top:27%;rotate:-2deg}.ygr-d .c3{left:32%;top:41%;rotate:6deg}'
 +'.ygr-d .tx{padding:40px 64px 40px 16px}.ygr-d h2{font:400 32px/1.18 '+H+';margin:0 0 14px;color:'+K.ink+'}.ygr-d p.ds{font:300 15px/1.6 '+B+';color:'+K.sub+';margin:0 0 20px}'
