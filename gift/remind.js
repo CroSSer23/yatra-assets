@@ -33,7 +33,7 @@ var st=document.createElement('style');st.id='ygr-css';st.textContent=
 +'#ygr-b .eb{font:600 10.5px/1 '+B+';letter-spacing:.26em;text-transform:uppercase;color:'+K.soft+';margin:0 0 10px}#ygr-b .eb b{color:'+K.acc+';font-weight:600}'
 +'#ygr-b .t{font:400 22px/1.2 '+H+';margin:0 0 8px}#ygr-b p.s{margin:0 0 16px;font-size:13.5px;color:'+K.sub+'}'
 +'.ygr-btn{display:block;text-align:center;background:'+K.ink+';color:#fff!important;font:600 11px/1 '+B+';letter-spacing:.2em;text-transform:uppercase;padding:15px 22px;border-radius:2px;text-decoration:none!important}.ygr-btn:hover{opacity:.88}'
-+'#ygr-p{position:fixed;z-index:2147482000;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:'+K.paper+';color:'+K.ink+';padding:7px 16px 7px 7px;border-radius:40px;box-shadow:0 10px 26px rgba(0,0,0,.22);font:600 11px/1 '+B+';letter-spacing:.18em;text-transform:uppercase;text-decoration:none}'
++'#ygr-p{position:fixed;z-index:2147482000;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:'+K.paper+';color:'+K.ink+';padding:7px 16px 7px 7px;border-radius:40px;box-shadow:0 10px 26px rgba(0,0,0,.22);font:600 11px/1 '+B+';letter-spacing:.18em;text-transform:uppercase;text-decoration:none}'
 +'#ygr-p .ygc{width:46px;border-radius:3px;font-size:0}#ygr-p .ygc img{width:72%}'
 +'@media(max-width:600px){#ygr-b{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:14px 40px 14px 14px;display:grid;grid-template-columns:86px 1fr;column-gap:14px;align-items:center}'
 +'#ygr-b .ygc{position:static;grid-row:1/3;width:86px;rotate:-4deg;font-size:5px}#ygr-b .eb,#ygr-b p.s{display:none}#ygr-b .t{font-size:17px;margin:0 0 8px}#ygr-b .ygr-btn{padding:10px 12px;font-size:10px}}'
@@ -64,7 +64,7 @@ function stripA(){
  a.querySelector('button').onclick=function(){ss('ygr_a','1');a.remove()};
  h.parentNode.insertBefore(a,h);
 }
-/* B: floating card once the visitor is browsing (2nd page / route change, or 30 s on site) */
+/* B: floating card once the visitor is browsing (2nd page / route change, or 30 s on site); once shown it stays on every page until closed */
 var pv=+(ss('ygr_pv')||0)+1;ss('ygr_pv',pv);var lastPath=path();
 function pill(){
  if(document.getElementById('ygr-p')||shopPath())return;
@@ -72,8 +72,8 @@ function pill(){
  p.onclick=function(){ss('ygr_b','done')};document.body.appendChild(p);
 }
 function floatB(){
- var s=ss('ygr_b');if(s==='done'||shopPath()||/\/items\//.test(path()))return;
- if(s==='min')return pill();
+ var s=ss('ygr_b');if(s==='done'||shopPath())return;
+ if(s==='min'||/\/items\//.test(path()))return pill(); /* item pages: small pill, full card would cover the booking calendar */
  if(document.getElementById('ygr-b'))return;
  if(document.getElementById('ywp-ov'))return setTimeout(floatB,3000);
  var x=xmas();
@@ -83,7 +83,7 @@ function floatB(){
   +'<a class="ygr-btn" href="'+u(C.shop,'float')+'">Choose a gift card</a></div>');
  b.querySelector('.x').onclick=function(){ss('ygr_b','min');b.classList.remove('on');setTimeout(function(){b.remove();pill()},450)};
  b.querySelector('a').onclick=function(){ss('ygr_b','done')};
- document.body.appendChild(b);requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('on')})});
+ document.body.appendChild(b);if(s==='open')b.classList.add('on');else{ss('ygr_b','open');requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('on')})})}
 }
 function armB(){
  if(ss('ygr_b'))return floatB();
