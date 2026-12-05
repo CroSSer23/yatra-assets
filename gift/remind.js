@@ -71,13 +71,16 @@ function pill(){
  var p=el('<a id="ygr-p" href="'+u(C.shop,'pill')+'">'+card('dk')+'<span>Gift cards</span></a>');
  p.onclick=function(){ss('ygr_b','done')};document.body.appendChild(p);
 }
+/* phones: wait until the cookie banner is gone, the card would sit on top of it */
+function cookieUp(){var c=document.getElementById('cookie-policy');if(!c||innerWidth>600)return false;var r=c.getBoundingClientRect();return r.height>0&&r.top<innerHeight&&r.bottom>0}
 function floatB(){
  var s=ss('ygr_b');if(s==='done'||shopPath())return;
+ if(cookieUp())return setTimeout(floatB,1500);
  if(s==='min'||/\/items\//.test(path()))return pill(); /* item pages: small pill, full card would cover the booking calendar */
  if(document.getElementById('ygr-b'))return;
  if(document.getElementById('ywp-ov'))return setTimeout(floatB,3000);
  var x=xmas();
- var b=el('<div id="ygr-b" role="dialog" aria-label="Gift cards">'+card(C.plain?'tx':'st')+'<button class="x" type="button" aria-label="Close">&times;</button>'
+ var b=el('<div id="ygr-b" role="complementary" aria-label="Gift cards">'+card(C.plain?'tx':'st')+'<button class="x" type="button" aria-label="Close">&times;</button>'
   +'<p class="eb">'+(x?'Christmas &middot; <b>'+x.replace(' until Christmas',' to go').replace('Christmas is tomorrow','tomorrow')+'</b>':'Gift cards')+'</p>'
   +'<div class="t">Give them an unhurried afternoon</div><p class="s">'+C.floatTxt+'</p>'
   +'<a class="ygr-btn" href="'+u(C.shop,'float')+'">Choose a gift card</a></div>');
